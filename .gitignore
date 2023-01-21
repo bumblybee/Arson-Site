@@ -3,3 +3,4 @@ npm-debug.log
 /*.env
 info.txt
 /logs
+package-lock.json
