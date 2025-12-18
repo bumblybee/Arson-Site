@@ -21,7 +21,7 @@ const recipeRouter = require("./routes/recipe");
 const notFoundRouter = require("./routes/notFound");
 
 const app = express();
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 5050;
 
 app.set("view engine", "ejs");
 
@@ -46,6 +46,9 @@ app.use("/recipes", recipeRouter);
 app.use("/pricing", pricingRouter);
 app.use("/admin", adminRouter);
 app.use("/contact", contactRouter);
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
 app.use("/", homeRouter);
 app.use("/*", notFoundRouter);
 
