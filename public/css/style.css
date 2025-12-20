@@ -128,7 +128,8 @@ body {
   width: 100%;
   max-width: 1920px;
   height: auto;
-  object-fit: contain;
+  aspect-ratio: 1920 / 680;
+  object-fit: cover;
   object-position: center;
 }
 
