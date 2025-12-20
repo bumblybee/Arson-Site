@@ -73,7 +73,18 @@ if (process.env.NODE_ENV === "production") {
 mongoose.connect(
   `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_NAME}-2cvre.mongodb.net/arsonSauce?retryWrites=true&w=majority`,
   { useNewUrlParser: true, useUnifiedTopology: true }
-);
+)
+.then(() => {
+  console.log("MongoDB connected successfully");
+})
+.catch((err) => {
+  console.error("MongoDB connection error:", err.message);
+  process.exit(1);
+});
+
+mongoose.connection.on("error", (err) => {
+  console.error("MongoDB error after initial connection:", err.message);
+});
 
 // ----- Start Server -----
 app.listen(port, "0.0.0.0", () => {
