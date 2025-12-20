@@ -126,6 +126,10 @@ body {
 .bottle {
   display: block;
   width: 100%;
+  max-width: 1920px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
 }
 
 .header-div {
@@ -1047,8 +1051,9 @@ footer {
   }
 
   .bottle {
-    object-fit: cover;
-    height: 21rem;
+    object-fit: contain;
+    height: auto;
+    max-height: 21rem;
   }
 
   .story-container {
