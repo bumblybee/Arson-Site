@@ -14,14 +14,14 @@ router.post(
   catchErrors(newsController.composeNews)
 );
 
-router.get("/edit/:id", isAuth, newsController.getEditNewsForm);
+router.get("/edit/:id", isAuth, catchErrors(newsController.getEditNewsForm));
 
 router.post("/edit/:id", isAuth, catchErrors(newsController.editNews));
 
-router.get("/:id", newsController.getNewsPost);
+router.get("/:id", catchErrors(newsController.getNewsPost));
 
-router.get("/", newsController.getNews);
+router.get("/", catchErrors(newsController.getNews));
 
-router.post("/delete/:id", isAuth, newsController.deleteNewsPost);
+router.post("/delete/:id", isAuth, catchErrors(newsController.deleteNewsPost));
 
 module.exports = router;

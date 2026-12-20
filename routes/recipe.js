@@ -14,14 +14,14 @@ router.post(
   catchErrors(recipeController.composeRecipe)
 );
 
-router.get("/edit/:id", isAuth, recipeController.getEditRecipeForm);
+router.get("/edit/:id", isAuth, catchErrors(recipeController.getEditRecipeForm));
 
 router.post("/edit/:id", isAuth, catchErrors(recipeController.editRecipe));
 
-router.get("/:id", recipeController.getRecipe);
+router.get("/:id", catchErrors(recipeController.getRecipe));
 
-router.post("/delete/:id", isAuth, recipeController.deleteRecipe);
+router.post("/delete/:id", isAuth, catchErrors(recipeController.deleteRecipe));
 
-router.get("/", recipeController.getRecipes);
+router.get("/", catchErrors(recipeController.getRecipes));
 
 module.exports = router;
